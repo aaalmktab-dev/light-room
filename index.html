@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لايت روم | Lightroom — أكاديمية البرمجة (100 فيديو موثق)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+  <meta name="theme-color" content="#f59e0b" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center text-white font-extrabold text-lg shadow-md">
+          LR
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">لايت روم <span class="text-amber-500 text-sm font-semibold">Lightroom</span></h1>
+            <span id="badge-count" class="px-2 py-0.5 text-xs font-bold rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">100 فيديو موثق</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">مكتبة برمجية متكاملة بإدارة مشتركة بينك وبين Gemini</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-open-admin" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+          <span>🤝</span>
+          <span>إدارة لايت روم والتشاور</span>
+        </button>
+        <button id="btn-theme" type="button" title="تبديل المظهر" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 transition text-sm">
+          ☀️
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- Stats & Progress -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold">تقدّمك في مسار لايت روم</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">تابع الدروس الموثّقة وسجّل ملاحظاتك على كل فيديو</p>
+          </div>
+          <div class="text-left">
+            <span id="progress-label" class="text-lg font-extrabold text-amber-500">0 / 100</span>
+            <span id="progress-pct" class="text-xs text-slate-500 dark:text-slate-400 mr-1">(0%)</span>
+          </div>
+        </div>
+        <div class="w-full h-3 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+          <div id="progress-bar" class="h-full rounded-full bg-gradient-to-l from-amber-400 to-orange-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="flex flex-wrap gap-3 text-xs text-slate-600 dark:text-slate-400">
+          <span>📚 إجمالي المحتوى: <strong id="stat-hours" class="text-slate-900 dark:text-slate-100">0 ساعة</strong></span>
+          <span>🌐 عربي: <strong id="stat-ar" class="text-slate-900 dark:text-slate-100">0</strong></span>
+          <span>🌍 English: <strong id="stat-en" class="text-slate-900 dark:text-slate-100">0</strong></span>
+          <span>⭐ المفضلة: <strong id="stat-fav" class="text-slate-900 dark:text-slate-100">0</strong></span>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-indigo-500/30 bg-gradient-to-br from-indigo-500/10 via-white to-amber-500/10 dark:from-indigo-950/50 dark:via-slate-900 dark:to-amber-950/30 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">حوكمة مشتركة</span>
+          <span id="decisions-count" class="text-xs font-semibold text-slate-500 dark:text-slate-400">2 قرارات</span>
+        </div>
+        <p class="text-sm font-bold">المسؤولون: أنت + Gemini</p>
+        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">كل تعديل في المنهج أو إضافة مسارات جديدة يتم بالتشاور بيننا عبر لوحة الإدارة أو المحادثة.</p>
+        <button id="btn-card-admin" type="button" class="mt-1 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline text-right">
+          فتح سجل القرارات والاقتراحات ←
+        </button>
+      </div>
+    </section>
+
+    <!-- Search & Filters -->
+    <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="sm:col-span-2">
+          <label for="search-input" class="sr-only">بحث</label>
+          <input id="search-input" type="search" placeholder="ابحث باسم الفيديو، اللغة، أو اسم القناة..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+        <div>
+          <label for="filter-lang" class="sr-only">اللغة</label>
+          <select id="filter-lang" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <option value="all">كل اللغات (عربي + English)</option>
+            <option value="ar">الشروحات العربية فقط</option>
+            <option value="en">الشروحات الإنجليزية فقط</option>
+          </select>
+        </div>
+        <div class="flex gap-2">
+          <select id="filter-status" class="w-1/2 px-2.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <option value="all">كل الحالات</option>
+            <option value="unwatched">لم يُشاهد</option>
+            <option value="completed">مكتمل</option>
+            <option value="favorites">المفضلة ⭐</option>
+          </select>
+          <select id="sort-select" class="w-1/2 px-2.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <option value="default">الترتيب الافتراضي</option>
+            <option value="short">الأقصر مدة</option>
+            <option value="long">الأطول مدة</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Track Tabs -->
+      <div id="track-tabs" class="flex flex-wrap gap-2">
+        <button type="button" data-track="all" class="track-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-white transition">الكل (100)</button>
+        <button type="button" data-track="python" class="track-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">🐍 بايثون</button>
+        <button type="button" data-track="web" class="track-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">🌐 HTML & CSS</button>
+        <button type="button" data-track="js" class="track-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">⚡ JS & React & Node</button>
+        <button type="button" data-track="systems" class="track-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">⚙️ C++ / Java / C# / OOP</button>
+        <button type="button" data-track="dsa" class="track-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">🧠 خوارزميات و CS50</button>
+        <button type="button" data-track="tools" class="track-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">🛠️ Git & SQL & DevOps</button>
+        <button type="button" data-track="mobile" class="track-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">📱 Flutter & Dart</button>
+      </div>
+    </section>
+
+    <!-- Results Count -->
+    <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
+      <span id="results-count">عرض 100 من أصل 100 فيديو موثق</span>
+      <button id="btn-reset-filters" type="button" class="text-amber-600 dark:text-amber-400 hover:underline hidden">إعادة ضبط الفلاتر</button>
+    </div>
+
+    <!-- Video Grid -->
+    <section id="video-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></section>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center space-y-2">
+      <p class="text-base font-bold">لم يتم العثور على فيديوهات مطابقة</p>
+      <p class="text-xs text-slate-500 dark:text-slate-400">جرّب تغيير كلمات البحث أو اختيار مسار آخر.</p>
+    </div>
+  </main>
+
+  <!-- Video Player Modal -->
+  <div id="player-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800">
+        <div class="min-w-0 pr-2">
+          <h3 id="modal-title" class="text-sm sm:text-base font-bold truncate"></h3>
+          <p id="modal-meta" class="text-xs text-slate-500 dark:text-slate-400"></p>
+        </div>
+        <button id="btn-close-player" type="button" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 text-lg leading-none">✕</button>
+      </div>
+      <div class="p-4 space-y-4">
+        <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-black">
+          <iframe id="modal-iframe" class="w-full h-full" src="" title="مشغل الفيديو" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="modal-toggle-done" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold transition"></button>
+            <button id="modal-toggle-fav" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 transition"></button>
+          </div>
+          <a id="modal-yt-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white transition">
+            <span>فتح على يوتيوب ↗</span>
+          </a>
+        </div>
+        <div class="space-y-1.5">
+          <label for="modal-note" class="block text-xs font-bold text-slate-600 dark:text-slate-300">ملاحظاتك الدراسية على هذا الفيديو:</label>
+          <textarea id="modal-note" rows="3" placeholder="اكتب ملخصًا أو نقاطًا مهمة لتتذكرها لاحقًا..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+          <div class="flex justify-end">
+            <button id="modal-save-note" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white transition">حفظ الملاحظة</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin & Consultation Modal -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-3xl max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold">🤝 مجلس إدارة لايت روم (Lightroom)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">إدارة مشتركة وتنسيق القرارات بينك وبين Gemini</p>
+        </div>
+        <button id="btn-close-admin" type="button" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 text-lg leading-none">✕</button>
+      </div>
+      <div class="p-5 space-y-5">
+        <!-- Co-Admins -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold">أنت</div>
+            <div>
+              <p class="text-sm font-bold">المسؤول الأول والمالك</p>
+              <p class="text-xs text-slate-600 dark:text-slate-300">صاحب القرار النهائي وتوجيه المسارات</p>
+            </div>
+          </div>
+          <div class="rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-3.5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold">G</div>
+            <div>
+              <p class="text-sm font-bold">Gemini — الشريك التقني</p>
+              <p class="text-xs text-slate-600 dark:text-slate-300">تحديث المحتوى واقتراح التحسينات بالتشاور</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Propose New Decision -->
+        <form id="decision-form" class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 space-y-3">
+          <h4 class="text-sm font-bold">طرح قرار جديد للتشاور</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input id="decision-title" type="text" required placeholder="عنوان القرار (مثال: إضافة مسار الأمن السيبراني)" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <select id="decision-proposer" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="أنت (المالك)">مقترح من: أنت</option>
+              <option value="تشاور مشترك">مقترح: تشاور مشترك</option>
+            </select>
+          </div>
+          <textarea id="decision-details" rows="2" placeholder="تفاصيل القرار أو سبب التعديل..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] text-slate-500 dark:text-slate-400">تُحفظ القرارات محليًا في متصفحك، ويمكنك نسخها لمناقشتها معي في المحادثة.</span>
+            <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition">إضافة للتشاور</button>
+          </div>
+        </form>
+
+        <!-- Decisions List -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-bold">سجل القرارات والمشاورات</h4>
+            <button id="btn-copy-decisions" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">📋 نسخ ملخص القرارات للمحادثة</button>
+          </div>
+          <div id="decisions-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold shadow-lg transition"></div>
+
+  <script>
+    const TRACK_LABELS = {
+      python: { name: 'بايثون', badge: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' },
+      web: { name: 'HTML & CSS', badge: 'bg-sky-500/15 text-sky-600 dark:text-sky-400' },
+      js: { name: 'JS & React & Node', badge: 'bg-amber-500/15 text-amber-600 dark:text-amber-400' },
+      systems: { name: 'C++ / Java / C# / OOP', badge: 'bg-purple-500/15 text-purple-600 dark:text-purple-400' },
+      dsa: { name: 'خوارزميات و CS50', badge: 'bg-rose-500/15 text-rose-600 dark:text-rose-400' },
+      tools: { name: 'Git & SQL & DevOps', badge: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400' },
+      mobile: { name: 'Flutter & Dart', badge: 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400' }
+    };
+
+    const VIDEOS = [
+      // Python (18)
+      { id: 'aM9fVRqm7XY', title: 'كورس بايثون كامل بالعربي | من الصفر إلى كتابة الكود بالذكاء الاصطناعي', channel: 'فيزياء ورياضيات ببساطة', dur: 9629, track: 'python', lang: 'ar' },
+      { id: 'Drjvm8p013o', title: 'تعلم لغة بايثون من الصفر الى الاحتراف | كورس كامل', channel: 'Python Arabic Community', dur: 2725, track: 'python', lang: 'ar' },
+      { id: 'ij6qQQlGKtE', title: 'كورس لغة بايثون في 300 دقيقة | برمجة من الصفر', channel: 'اتعلم ببساطة', dur: 18031, track: 'python', lang: 'ar' },
+      { id: '8QQdIieD4tw', title: 'تعلم البرمجة في ساعة | اساسيات البرمجة من الصفر | شرح بايثون', channel: 'Codezilla', dur: 3726, track: 'python', lang: 'ar' },
+      { id: 'FPb9QN7CJZU', title: 'كورس تعلم البرمجة بلغة بايثون | تعلم أساسيات البرمجة من الصفر', channel: 'Abdelrahman Gamal', dur: 9475, track: 'python', lang: 'ar' },
+      { id: 'pdsc9SVW-S8', title: 'تعلم البرمجة من الصفر - لغة البايثون', channel: 'صحيح', dur: 21905, track: 'python', lang: 'ar' },
+      { id: 'eeRw__TlgmQ', title: 'تعلم بايثون بالكامل في فيديو واحد | كورس بايثون كامل للمبتدئين', channel: 'Abdelrahman Gamal', dur: 9301, track: 'python', lang: 'ar' },
+      { id: 'nDsr8xnJilY', title: 'تعلم بايثون من الصفر للمبتدئين بالدارجة المغربية | كورس البرمجة كامل', channel: 'Lkhibra Academy', dur: 13269, track: 'python', lang: 'ar' },
+      { id: 'Do34NKMq80c', title: 'تعلم بايثون من الصفر الى الاحتراف : كورس بايثون كامل للمبتدئين مجانا: ١', channel: 'OctuCode', dur: 374, track: 'python', lang: 'ar' },
+      { id: 'Ae3BuvsZiVo', title: 'كورس بايثون الكامل من الألف إلى الياء | FULL Python course in Arabic', channel: 'Oussama Dcsi', dur: 16006, track: 'python', lang: 'ar' },
+      { id: 'XhQsG1YRvOg', title: 'تعلم البرمجة | شرح بايثون | مقدمة كاملة في البرمجة من الصفر', channel: 'Codezilla', dur: 4035, track: 'python', lang: 'ar' },
+      { id: 'mvZHDpCHphk', title: "Learn Python in Arabic #001 - Introduction And What's Python", channel: 'Elzero Web School', dur: 714, track: 'python', lang: 'ar' },
+      { id: 'PBo_7cvzFWA', title: 'خارطة تعلم بايثون في ٢٠٢٦', channel: 'غريب الشيخ || Ghareeb Elshaikh', dur: 763, track: 'python', lang: 'ar' },
+      { id: 'r89w2TOCcwY', title: 'تعلم بايثون في 10 ساعات | اساسيات و مشاريع', channel: 'راكوان للبرمجة - CodeRK', dur: 37989, track: 'python', lang: 'ar' },
+      { id: 'b8FqNGhya3U', title: 'تعلم Python من الصفر إلى الاحتراف | كورس كامل (5 ساعات) للمبتدئين', channel: 'Korsat X Parmaga', dur: 18734, track: 'python', lang: 'ar' },
+      { id: 'kdjzzjum5pQ', title: 'تعلم لغة البايثون من الصفر حتى مراحل متقدمة', channel: 'freeCodeCamp Arabic', dur: 32955, track: 'python', lang: 'ar' },
+      { id: 'o3paqBstP9Y', title: 'كورس بايثون كامل للمبتدئين | تعلم Python من الصفر | 12 ساعة مجانية', channel: 'Mohamed Elkashef', dur: 43489, track: 'python', lang: 'ar' },
+      { id: 'rfscVS0vtbw', title: 'Learn Python - Full Course for Beginners [Tutorial]', channel: 'freeCodeCamp.org', dur: 16012, track: 'python', lang: 'en' },
+
+      // Web HTML & CSS (14)
+      { id: 'Pwatx1n1Ws0', title: 'كورس شرح اساسيات بناء صفحات الويب - HTML & CSS in 90 Mins (Arabic)', channel: 'Yehia Tech يحيى تك', dur: 5043, track: 'web', lang: 'ar' },
+      { id: 'qpyC2lSJ93g', title: 'شرح مبسط للـ HTML و CSS وكيف تتعلمهم في أقصر وقت ممكن؟', channel: 'دروس أونلاين', dur: 197, track: 'web', lang: 'ar' },
+      { id: '0s2cAvlMkeA', title: 'كورس تطوير الويب من الصفر (1): تعلم 3 لغات HTML CSS Javascript', channel: 'OctuCode', dur: 572, track: 'web', lang: 'ar' },
+      { id: 'fC89Joc5orE', title: 'بناء موقع الكتروني كامل لكافيه باستخدام ال HTML و ال CSS', channel: 'Mohamed Elkashef', dur: 6869, track: 'web', lang: 'ar' },
+      { id: 'PRBO40Lpa18', title: 'Build Responsive Websites with HTML, CSS, Javascript | مشاريع فرونت اند', channel: 'Codezilla Academy', dur: 22218, track: 'web', lang: 'ar' },
+      { id: 'MqPFvFKICWU', title: 'كورس HTML و CSS كامل في فيديو واحد | أساسيات تصميم المواقع للمبتدئين', channel: 'Korsat X Parmaga', dur: 8421, track: 'web', lang: 'ar' },
+      { id: 'aHzw_8wWl48', title: 'HTML & CSS Crash Course [Arabic] | شرح بالعربي', channel: 'Codezilla', dur: 10151, track: 'web', lang: 'ar' },
+      { id: 'Iy7oFI76FpE', title: 'Make a Scrolling Website using Html & CSS & Javascript | تصميم موقع', channel: 'Abdelrahman Gamal', dur: 2283, track: 'web', lang: 'ar' },
+      { id: 'hE0azYXN_W0', title: 'انشاء موقع لمطعم باستخدام ال HTML و ال CSS', channel: 'Mohamed Elkashef', dur: 6023, track: 'web', lang: 'ar' },
+      { id: 'UVkNj4koTCM', title: 'برمجة موقع انترنت كامل HTML CSS JAVASCRIPT', channel: 'Nour Homsi', dur: 8512, track: 'web', lang: 'ar' },
+      { id: 'qfPUMV9J5yw', title: 'Learn HTML In One Video - تعلم HTML في فيديو واحد كورس كامل', channel: 'Elzero Web School', dur: 14621, track: 'web', lang: 'ar' },
+      { id: 'VzAxCThj_5k', title: 'كيف تصنع أول موقع لك اليوم! | Html & CSS', channel: 'Sop 2', dur: 3758, track: 'web', lang: 'ar' },
+      { id: 'hXQh4TF9QPU', title: 'كورس HTML و CSS كامل من الصفر للاحتراف في 10 ساعات', channel: 'سعد السطوف', dur: 38146, track: 'web', lang: 'ar' },
+      { id: 'HGTJBPNC-Gw', title: 'HTML & CSS Full Course for free', channel: 'Bro Code', dur: 14563, track: 'web', lang: 'en' },
+
+      // JavaScript, React, Node.js, TypeScript (22)
+      { id: 'ClkIRKlmplY', title: 'كورس جافاسكريبت JavaScript/Node.js (Arabic) - #1 Variables', channel: 'Yehia Tech يحيى تك', dur: 2034, track: 'js', lang: 'ar' },
+      { id: 'NKY0Fx68OlE', title: 'Vanilla JavaScript (DOM) Course in 60 mins (Arabic)', channel: 'Yehia Tech يحيى تك', dur: 4362, track: 'js', lang: 'ar' },
+      { id: 'WuzcWpnEZYg', title: 'ملخص الجافاسكريبت في 15 دقيقة | JavaScript/Node.js in 15 mins', channel: 'Yehia Tech يحيى تك', dur: 993, track: 'js', lang: 'ar' },
+      { id: 'Oeyxglfit5U', title: 'تعلم جافاسكريبت JavaScript في فيديو واحد | نسخة بالدارجة', channel: 'Anas Education', dur: 4955, track: 'js', lang: 'ar' },
+      { id: 'lAetWzfUgz8', title: 'كورس شامل لل Backend ب Node-Js مع TypeScript', channel: 'NoorBoi', dur: 17934, track: 'js', lang: 'ar' },
+      { id: 'laMhqQdiCGw', title: 'بناء باك اند لتسجيل دخول المستخدمين | Express.js Register & Login', channel: 'Yehia Tech يحيى تك', dur: 1411, track: 'js', lang: 'ar' },
+      { id: 'LG7ff9TVWjM', title: 'كورس node js في ٣ ساعات | Node JS - MongoDB - Express - API', channel: 'أكاديمية ترميز', dur: 10377, track: 'js', lang: 'ar' },
+      { id: 'fJSFus0pxZI', title: 'React.js | كورس الأساسيات كامل في ساعة ونص', channel: 'Yehia Tech يحيى تك', dur: 5812, track: 'js', lang: 'ar' },
+      { id: 'OS2zUThSNuQ', title: 'كورس للمبتدئين Node.js | ابني أول تطبيق وارفعه أونلاين', channel: 'Yehia Tech يحيى تك', dur: 5323, track: 'js', lang: 'ar' },
+      { id: 'nuVxYYzbVR0', title: 'تعلم ريأكت في ساعتين فقط! كورس كامل من الصفر إلى الاحتراف', channel: 'CodeX - بالعربي', dur: 9409, track: 'js', lang: 'ar' },
+      { id: 'IJYb7TYhJI0', title: 'Javascript fundamentals course | تعلم كورس اساسيات الجافا سكريبت', channel: 'Mohamed Elkashef', dur: 24460, track: 'js', lang: 'ar' },
+      { id: 'gIGGhFlGgLI', title: '[Arabic] Learn JavaScript In One Video - Part One', channel: 'Elzero Web School', dur: 36657, track: 'js', lang: 'ar' },
+      { id: 'f_4Y7nKSwao', title: 'ازاي Javascript و node js بيشتغلوا؟ ايه هو ال Event loop بالتفصيل', channel: 'NoorBoi', dur: 1092, track: 'js', lang: 'ar' },
+      { id: 'ztEtLzzUYPY', title: 'شرح كل مفاهيم الريأكت في 12 دقيقة | React js in Arabic', channel: 'Korsat X Parmaga', dur: 737, track: 'js', lang: 'ar' },
+      { id: 'Sw4FQGUvw7w', title: 'Node js Express Full Course - node js شرح', channel: 'Courses 4 Arab', dur: 24153, track: 'js', lang: 'ar' },
+      { id: 'ipBw3f6kaMg', title: 'تايبسكريبت في 15 دقيقة | Typescript in 15 mins', channel: 'Yehia Tech يحيى تك', dur: 1148, track: 'js', lang: 'ar' },
+      { id: 'Qet96hf5VwQ', title: 'افضل كورس مجاني لتعلم Javascript في 2025', channel: 'NoorBoi', dur: 30429, track: 'js', lang: 'ar' },
+      { id: '12z1zCFxrIo', title: 'Node.js كورس كامل في ساعة ونصف - Node.js Crash Course', channel: 'Korsat X Parmaga', dur: 5464, track: 'js', lang: 'ar' },
+      { id: '3n63XokQTl4', title: 'Learn JavaScript Document Object Model in 2.5hrs | DOM', channel: 'Mohamed Elkashef', dur: 9750, track: 'js', lang: 'ar' },
+      { id: 'mo409tfQSSM', title: 'TypeScript Course in 90 mins (Arabic) | كورس تايب سكريبت', channel: 'Yehia Tech يحيى تك', dur: 5860, track: 'js', lang: 'ar' },
+      { id: '3AJfX4Cd64c', title: 'تعلم اساسيات رياكت في ساعة | Learn React in 1 hour', channel: 'Codezilla', dur: 4188, track: 'js', lang: 'ar' },
+      { id: 'PkZNo7MFNFg', title: 'Learn JavaScript - Full Course for Beginners', channel: 'freeCodeCamp.org', dur: 12403, track: 'js', lang: 'en' },
+
+      // Systems: C, C++, Java, C#, OOP (16)
+      { id: '_63ZRRYhk00', title: 'كورس سي بلس بلس - البرمجة الكائنية | OOP (#11)', channel: 'Yehia Tech يحيى تك', dur: 3259, track: 'systems', lang: 'ar' },
+      { id: 'aJG-KnmfFxM', title: 'كورس البرمجة الكائنية سيكشن الكلاس | object oriented C++', channel: 'اتعلم ببساطة', dur: 7422, track: 'systems', lang: 'ar' },
+      { id: 'CpNZGP2EqvE', title: 'Object Oriented Programming All Basic Concepts - شرح البرمجة كائنية التوجه', channel: 'Korsat X Parmaga', dur: 2886, track: 'systems', lang: 'ar' },
+      { id: '07AC2Syf4Yg', title: 'كورس شرح سي بلس بلس متكامل في 5 ساعات | C++ Full Course', channel: 'Yehia Tech يحيى تك', dur: 17119, track: 'systems', lang: 'ar' },
+      { id: 'uxIZ23K5dEk', title: 'البرمجة كائنية التوجه خطوة بخطوة OOP class and object', channel: 'OctuCode', dur: 924, track: 'systems', lang: 'ar' },
+      { id: '2e8TsndKto0', title: 'لو لم تفهم الـ OOP بهذه الطريقة.. عمرك ما هتعدي في انترڤيو', channel: 'Bashmohandes Mazen', dur: 1897, track: 'systems', lang: 'ar' },
+      { id: 'fK2lLVqc8UY', title: 'Introduction to Object Oriented Programming - OOP {1/4}', channel: 'Codezilla', dur: 964, track: 'systems', lang: 'ar' },
+      { id: 'i4SN8XFVpTk', title: '[Arabic] C++ / OOP / Introduction', channel: 'Saif Bashar', dur: 2043, track: 'systems', lang: 'ar' },
+      { id: 'rYPv_3Ttpl4', title: 'تعلم جميع أساسيات لغة البرمجة سي بلس بلس في 45 دقيقة | C++', channel: 'Korsat X Parmaga', dur: 2638, track: 'systems', lang: 'ar' },
+      { id: 'FwxbTGxTcVI', title: 'كورس لغة جافا من الصفر | Java Course', channel: 'اتعلم ببساطة', dur: 12460, track: 'systems', lang: 'ar' },
+      { id: '35qTqtpQMxg', title: 'تعلم لغة سي بلس بلس فى 300 دقيقة | C++', channel: 'اتعلم ببساطة', dur: 18729, track: 'systems', lang: 'ar' },
+      { id: 'vLnPwxZdW4Y', title: 'C++ Tutorial for Beginners - Full Course', channel: 'freeCodeCamp.org', dur: 14479, track: 'systems', lang: 'en' },
+      { id: '-TkoO8Z07hI', title: 'C++ Full Course for free', channel: 'Bro Code', dur: 21600, track: 'systems', lang: 'en' },
+      { id: 'eIrMbAQSU34', title: 'Java Full Course for Beginners', channel: 'Programming with Mosh', dur: 9048, track: 'systems', lang: 'en' },
+      { id: 'wxznTygnRfQ', title: 'C# Full Course for free', channel: 'Bro Code', dur: 14401, track: 'systems', lang: 'en' },
+      { id: 'KJgsSFOSQv0', title: 'C Programming Tutorial for Beginners', channel: 'freeCodeCamp.org', dur: 13573, track: 'systems', lang: 'en' },
+
+      // DSA & CS50 (14)
+      { id: 'fkKLpPLVY7Y', title: 'Week [5] CS50 - Data structure || هياكل البيانات - الأسبوع الخامس', channel: 'غريب الشيخ || Ghareeb Elshaikh', dur: 6484, track: 'dsa', lang: 'ar' },
+      { id: 'rJyTfqdCvlk', title: 'تعلم الخوارزميات و هياكل البيانات في 300 دقيقة | DSA Course Arabic', channel: 'litprog', dur: 18374, track: 'dsa', lang: 'ar' },
+      { id: 'AVoBHj7QS7c', title: 'شرح Data Structures بالعربي: Linked Lists + Searching + Sorting', channel: 'خالود هيفهمك كود', dur: 5077, track: 'dsa', lang: 'ar' },
+      { id: '-Xfx53vVvR0', title: 'تعلم المصفوفات في 120 دقيقة | ++Array in C', channel: 'اتعلم ببساطة', dur: 7479, track: 'dsa', lang: 'ar' },
+      { id: 'oLmMoNBKw4Q', title: 'الـ Array من الصفر لحد الاحتراف في 11 دقيقة!', channel: 'أحمد مجدي - MagdyBytes', dur: 742, track: 'dsa', lang: 'ar' },
+      { id: '8hly31xKli0', title: 'Algorithms and Data Structures Tutorial - Full Course for Beginners', channel: 'freeCodeCamp.org', dur: 19329, track: 'dsa', lang: 'en' },
+      { id: 'RpLnQnurpLY', title: 'Learn Data Structures and Algorithms Visually – Crash Course', channel: 'freeCodeCamp.org', dur: 4469, track: 'dsa', lang: 'en' },
+      { id: 'zOjov-2OZ0E', title: 'Introduction to Programming and Computer Science - Full Course', channel: 'freeCodeCamp.org', dur: 7149, track: 'dsa', lang: 'en' },
+      { id: 'B31LgI4Y4DQ', title: 'Data Structures - Full Course Using C and C++', channel: 'freeCodeCamp.org', dur: 35171, track: 'dsa', lang: 'en' },
+      { id: 'RBSGKlAvoiM', title: 'Data Structures Easy to Advanced Course - From a Google Engineer', channel: 'freeCodeCamp.org', dur: 28997, track: 'dsa', lang: 'en' },
+      { id: 'CBYHwZcbD-s', title: 'Data Structures and Algorithms Full Course', channel: 'Bro Code', dur: 14415, track: 'dsa', lang: 'en' },
+      { id: 'LfaMVlDaQ24', title: 'Harvard CS50 (2023) – Full Computer Science University Course', channel: 'freeCodeCamp.org', dur: 93083, track: 'dsa', lang: 'en' },
+      { id: 'BBpAmxU_NQo', title: 'Data Structures and Algorithms for Beginners', channel: 'Programming with Mosh', dur: 4723, track: 'dsa', lang: 'en' },
+      { id: 'tWVWeAqZ0WU', title: 'Graph Algorithms for Technical Interviews - Full Course', channel: 'freeCodeCamp.org', dur: 7939, track: 'dsa', lang: 'en' },
+
+      // Tools, Git, SQL, Docker, DevOps, AI Coding (10)
+      { id: '8JJ101D3knE', title: 'Git Tutorial for Beginners: Learn Git in 1 Hour', channel: 'Programming with Mosh', dur: 4153, track: 'tools', lang: 'en' },
+      { id: '5OdVJbNCSso', title: 'SQL Full Course for free', channel: 'Bro Code', dur: 10800, track: 'tools', lang: 'en' },
+      { id: 'Ez8F0nW6S-w', title: 'Complete Git and GitHub Tutorial for Beginners', channel: 'Apna College', dur: 4457, track: 'tools', lang: 'en' },
+      { id: 'zTjRZNkhiEU', title: 'Learn Git – Full Course for Beginners', channel: 'freeCodeCamp.org', dur: 13414, track: 'tools', lang: 'en' },
+      { id: 'exmSJpJvIPs', title: 'Docker Tutorial for beginners - Complete One Shot', channel: 'Apna College', dur: 7565, track: 'tools', lang: 'en' },
+      { id: 'H5FAxTBuNM8', title: 'DevOps from Zero to Hero: Build and Deploy a Production API', channel: 'JavaScript Mastery', dur: 18007, track: 'tools', lang: 'en' },
+      { id: 'R8_veQiYBjI', title: 'GitHub Actions Tutorial - Basic Concepts and CI/CD Pipeline with Docker', channel: 'TechWorld with Nana', dur: 1951, track: 'tools', lang: 'en' },
+      { id: 'jgpVdJB2sKQ', title: 'Redis Crash Course', channel: 'Web Dev Simplified', dur: 1651, track: 'tools', lang: 'en' },
+      { id: 'wlpBCazAY9Q', title: 'AI-Assisted Coding Tutorial – GitHub Copilot, Claude Code, Gemini CLI', channel: 'freeCodeCamp.org', dur: 5126, track: 'tools', lang: 'en' },
+      { id: 'n2Fluyr3lbc', title: 'PostgreSQL in 100 Seconds', channel: 'Fireship', dur: 157, track: 'tools', lang: 'en' },
+
+      // Mobile: Flutter & Dart (6)
+      { id: 'om_3LFEwTRU', title: 'كورس برمجة الهواتف الذكيه بإستخدام فلاتر Flutter course', channel: 'ahmed mohamady', dur: 790, track: 'mobile', lang: 'ar' },
+      { id: 'V9vL9whDEQc', title: 'برمجة تطبيق موبايل متجر الكترونيات كامل مع فلاتر خطوة بخطوة', channel: 'Ammar Alkhatib', dur: 3001, track: 'mobile', lang: 'ar' },
+      { id: 'eIVzpT22ifY', title: 'Flutter Crash Course in Arabic | كورس فلاتر بالعربي [CRUD Operations]', channel: 'Coder - المبرمج', dur: 1455, track: 'mobile', lang: 'ar' },
+      { id: 'q4U7_HrybqQ', title: '13 البرمجة الكائناتية في لغة الدارت OOP in Dart with Flutter', channel: 'ahmed mohamady', dur: 688, track: 'mobile', lang: 'ar' },
+      { id: 'e2a7eZT0Rl8', title: '33 إستخدام الأدوات التفاعلية في فلاتر Stateful Widget In Flutter', channel: 'ahmed mohamady', dur: 999, track: 'mobile', lang: 'ar' },
+      { id: 'AD3zPFneu2g', title: '71 التعامل مع نمط البلوك في فلاتر Using BLOC Pattern in Flutter', channel: 'ahmed mohamady', dur: 1455, track: 'mobile', lang: 'ar' }
+    ];
+
+    const DEFAULT_DECISIONS = [
+      {
+        id: 'd1',
+        title: 'اعتماد 100 فيديو موثق في 7 مسارات برمجية رئيسية',
+        proposer: 'تشاور مشترك (أنت + Gemini)',
+        status: 'تم الاتفاق',
+        date: '2026-12-06',
+        details: 'تغطية بايثون، الويب، جافاسكريبت وReact، لغات الأنظمة والـ OOP، الخوارزميات وCS50، أدوات المطورين، وتطبيقات الموبايل.'
+      },
+      {
+        id: 'd2',
+        title: 'مراجعة أسبوعية لإضافة مشاريع عملية أو مسارات جديدة (مثل الذكاء الاصطناعي)',
+        proposer: 'أنت (المالك)',
+        status: 'مقترح للتشاور',
+        date: '2026-12-06',
+        details: 'أي تعديل في ترتيب المسارات أو إضافة كورسات متقدمة يتم بالاتفاق بيننا.'
+      }
+    ];
+
+    function safeGet(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function safeSet(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {}
+    }
+
+    const state = {
+      track: 'all',
+      lang: 'all',
+      status: 'all',
+      sort: 'default',
+      search: '',
+      completed: new Set(safeGet('lightroom_completed', [])),
+      favorites: new Set(safeGet('lightroom_favorites', [])),
+      notes: safeGet('lightroom_notes', {}),
+      decisions: safeGet('lightroom_decisions', DEFAULT_DECISIONS),
+      activeVideoId: null
+    };
+
+    function formatDuration(sec) {
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      if (h > 0) return `${h} س ${m} د`;
+      if (m > 0) return `${m} د`;
+      return `${s} ث`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function updateStats() {
+      const total = VIDEOS.length;
+      const done = state.completed.size;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progress-label').textContent = `${done} / ${total}`;
+      document.getElementById('progress-pct').textContent = `(${pct}%)`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+
+      const totalHours = Math.round(VIDEOS.reduce((acc, v) => acc + v.dur, 0) / 3600);
+      const arCount = VIDEOS.filter(v => v.lang === 'ar').length;
+      const enCount = VIDEOS.filter(v => v.lang === 'en').length;
+
+      document.getElementById('stat-hours').textContent = `${totalHours} ساعة`;
+      document.getElementById('stat-ar').textContent = arCount;
+      document.getElementById('stat-en').textContent = enCount;
+      document.getElementById('stat-fav').textContent = state.favorites.size;
+      document.getElementById('decisions-count').textContent = `${state.decisions.length} قرارات`;
+    }
+
+    function getFilteredVideos() {
+      const q = state.search.trim().toLowerCase();
+      let list = VIDEOS.filter(v => {
+        if (state.track !== 'all' && v.track !== state.track) return false;
+        if (state.lang !== 'all' && v.lang !== state.lang) return false;
+        if (state.status === 'completed' && !state.completed.has(v.id)) return false;
+        if (state.status === 'unwatched' && state.completed.has(v.id)) return false;
+        if (state.status === 'favorites' && !state.favorites.has(v.id)) return false;
+        if (q) {
+          const hay = `${v.title} ${v.channel} ${TRACK_LABELS[v.track].name}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (state.sort === 'short') list = [...list].sort((a, b) => a.dur - b.dur);
+      if (state.sort === 'long') list = [...list].sort((a, b) => b.dur - a.dur);
+      return list;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderVideos() {
+      const grid = document.getElementById('video-grid');
+      const empty = document.getElementById('empty-state');
+      const list = getFilteredVideos();
+
+      document.getElementById('results-count').textContent = `عرض ${list.length} من أصل ${VIDEOS.length} فيديو موثق`;
+      const hasFilters = state.track !== 'all' || state.lang !== 'all' || state.status !== 'all' || state.search.trim() !== '';
+      document.getElementById('btn-reset-filters').classList.toggle('hidden', !hasFilters);
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map(v => {
+        const isDone = state.completed.has(v.id);
+        const isFav = state.favorites.has(v.id);
+        const tr = TRACK_LABELS[v.track];
+        const hasNote = Boolean(state.notes[v.id] && state.notes[v.id].trim());
+        return `
+          <article data-id="${v.id}" class="group rounded-2xl border ${isDone ? 'border-emerald-500/40 bg-emerald-500/5 dark:bg-emerald-950/20' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'} overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+            <div class="relative aspect-video bg-gradient-to-br from-slate-800 via-slate-900 to-indigo-950 overflow-hidden cursor-pointer flex items-center justify-center" data-action="watch" data-id="${v.id}">
+              <span class="text-3xl opacity-30 select-none">▶</span>
+              <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none"></div>
+              <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-black/75 text-white text-[11px] font-bold">${formatDuration(v.dur)}</span>
+              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-black/65 text-white text-[10px] font-bold">${v.lang === 'ar' ? 'عربي' : 'English'}</span>
+              ${isDone ? '<span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-emerald-500 text-white text-[10px] font-bold">✓ مكتمل</span>' : ''}
+            </div>
+            <div class="p-3.5 flex-1 flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${tr.badge}">${tr.name}</span>
+                  ${hasNote ? '<span class="text-[11px] text-amber-500 font-semibold">📝 ملاحظة</span>' : ''}
+                </div>
+                <h3 class="text-sm font-bold leading-snug line-clamp-2 cursor-pointer hover:text-amber-500 transition" data-action="watch" data-id="${v.id}">${escapeHtml(v.title)}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 truncate">📺 ${escapeHtml(v.channel)}</p>
+              </div>
+              <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <button type="button" data-action="watch" data-id="${v.id}" class="flex-1 py-1.5 px-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition">▶ مشاهدة</button>
+                <button type="button" data-action="done" data-id="${v.id}" title="تحديد كمكتمل" class="p-1.5 rounded-xl border ${isDone ? 'border-emerald-500 bg-emerald-500/15 text-emerald-500' : 'border-slate-200 dark:border-slate-700 text-slate-500 hover:text-emerald-500'} text-xs font-bold transition">✓</button>
+                <button type="button" data-action="fav" data-id="${v.id}" title="إضافة للمفضلة" class="p-1.5 rounded-xl border ${isFav ? 'border-amber-500 bg-amber-500/15 text-amber-500' : 'border-slate-200 dark:border-slate-700 text-slate-500 hover:text-amber-500'} text-xs font-bold transition">★</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openPlayer(videoId) {
+      const v = VIDEOS.find(x => x.id === videoId);
+      if (!v) return;
+      state.activeVideoId = v.id;
+      document.getElementById('modal-title').textContent = v.title;
+      document.getElementById('modal-meta').textContent = `${v.channel} • ${TRACK_LABELS[v.track].name} • ${formatDuration(v.dur)}`;
+      document.getElementById('modal-iframe').src = `https://www.youtube.com/embed/${v.id}`;
+      document.getElementById('modal-yt-link').href = `https://www.youtube.com/watch?v=${v.id}`;
+      document.getElementById('modal-note').value = state.notes[v.id] || '';
+      syncModalButtons();
+      document.getElementById('player-modal').classList.remove('hidden');
+    }
+
+    function syncModalButtons() {
+      const id = state.activeVideoId;
+      if (!id) return;
+      const isDone = state.completed.has(id);
+      const isFav = state.favorites.has(id);
+      const doneBtn = document.getElementById('modal-toggle-done');
+      doneBtn.textContent = isDone ? '✓ تمت المشاهدة' : 'تحديد كمكتمل';
+      doneBtn.className = isDone
+        ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white transition'
+        : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white transition';
+      const favBtn = document.getElementById('modal-toggle-fav');
+      favBtn.textContent = isFav ? '★ في المفضلة' : '☆ إضافة للمفضلة';
+    }
+
+    function closePlayer() {
+      document.getElementById('modal-iframe').src = '';
+      document.getElementById('player-modal').classList.add('hidden');
+      state.activeVideoId = null;
+    }
+
+    function renderDecisions() {
+      const container = document.getElementById('decisions-list');
+      container.innerHTML = state.decisions.map(d => {
+        const badgeCls = d.status === 'تم الاتفاق'
+          ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+          : d.status === 'مؤجل'
+            ? 'bg-slate-500/15 text-slate-500'
+            : 'bg-amber-500/15 text-amber-600 dark:text-amber-400';
+        return `
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h5 class="text-sm font-bold">${escapeHtml(d.title)}</h5>
+              <select data-decision-id="${d.id}" class="decision-status px-2.5 py-1 rounded-lg text-xs font-bold ${badgeCls} border border-current/20 focus:outline-none">
+                <option value="مقترح للتشاور" ${d.status === 'مقترح للتشاور' ? 'selected' : ''}>مقترح للتشاور</option>
+                <option value="تم الاتفاق" ${d.status === 'تم الاتفاق' ? 'selected' : ''}>تم الاتفاق ✓</option>
+                <option value="مؤجل" ${d.status === 'مؤجل' ? 'selected' : ''}>مؤجل</option>
+              </select>
+            </div>
+            ${d.details ? `<p class="text-xs text-slate-600 dark:text-slate-300">${escapeHtml(d.details)}</p>` : ''}
+            <div class="flex items-center justify-between text-[11px] text-slate-400">
+              <span>بواسطة: ${escapeHtml(d.proposer)}</span>
+              <span>${escapeHtml(d.date)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleCompleted(id) {
+      if (state.completed.has(id)) state.completed.delete(id);
+      else state.completed.add(id);
+      safeSet('lightroom_completed', [...state.completed]);
+      updateStats();
+      renderVideos();
+      syncModalButtons();
+    }
+
+    function toggleFavorite(id) {
+      if (state.favorites.has(id)) state.favorites.delete(id);
+      else state.favorites.add(id);
+      safeSet('lightroom_favorites', [...state.favorites]);
+      updateStats();
+      renderVideos();
+      syncModalButtons();
+    }
+
+    document.getElementById('video-grid').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+      if (action === 'watch') openPlayer(id);
+      else if (action === 'done') toggleCompleted(id);
+      else if (action === 'fav') toggleFavorite(id);
+    });
+
+    document.getElementById('track-tabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.track-btn');
+      if (!btn) return;
+      state.track = btn.dataset.track;
+      document.querySelectorAll('.track-btn').forEach(b => {
+        const active = b.dataset.track === state.track;
+        b.className = active
+          ? 'track-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-white transition'
+          : 'track-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+      });
+      renderVideos();
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderVideos();
+    });
+    document.getElementById('filter-lang').addEventListener('change', (e) => {
+      state.lang = e.target.value;
+      renderVideos();
+    });
+    document.getElementById('filter-status').addEventListener('change', (e) => {
+      state.status = e.target.value;
+      renderVideos();
+    });
+    document.getElementById('sort-select').addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      renderVideos();
+    });
+
+    document.getElementById('btn-reset-filters').addEventListener('click', () => {
+      state.track = 'all';
+      state.lang = 'all';
+      state.status = 'all';
+      state.sort = 'default';
+      state.search = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('filter-lang').value = 'all';
+      document.getElementById('filter-status').value = 'all';
+      document.getElementById('sort-select').value = 'default';
+      document.querySelectorAll('.track-btn').forEach(b => {
+        const active = b.dataset.track === 'all';
+        b.className = active
+          ? 'track-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-white transition'
+          : 'track-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+      });
+      renderVideos();
+    });
+
+    document.getElementById('btn-close-player').addEventListener('click', closePlayer);
+    document.getElementById('player-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'player-modal') closePlayer();
+    });
+    document.getElementById('modal-toggle-done').addEventListener('click', () => {
+      if (state.activeVideoId) toggleCompleted(state.activeVideoId);
+    });
+    document.getElementById('modal-toggle-fav').addEventListener('click', () => {
+      if (state.activeVideoId) toggleFavorite(state.activeVideoId);
+    });
+    document.getElementById('modal-save-note').addEventListener('click', () => {
+      if (!state.activeVideoId) return;
+      state.notes[state.activeVideoId] = document.getElementById('modal-note').value;
+      safeSet('lightroom_notes', state.notes);
+      renderVideos();
+      showToast('تم حفظ الملاحظة بنجاح');
+    });
+
+    function openAdmin() {
+      renderDecisions();
+      document.getElementById('admin-modal').classList.remove('hidden');
+    }
+    function closeAdmin() {
+      document.getElementById('admin-modal').classList.add('hidden');
+    }
+    document.getElementById('btn-open-admin').addEventListener('click', openAdmin);
+    document.getElementById('btn-card-admin').addEventListener('click', openAdmin);
+    document.getElementById('btn-close-admin').addEventListener('click', closeAdmin);
+    document.getElementById('admin-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'admin-modal') closeAdmin();
+    });
+
+    document.getElementById('decision-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const titleEl = document.getElementById('decision-title');
+      const detailsEl = document.getElementById('decision-details');
+      const proposerEl = document.getElementById('decision-proposer');
+      const title = titleEl.value.trim();
+      if (!title) return;
+      state.decisions.unshift({
+        id: 'd_' + Date.now(),
+        title,
+        proposer: proposerEl.value,
+        status: 'مقترح للتشاور',
+        date: new Date().toISOString().slice(0, 10),
+        details: detailsEl.value.trim()
+      });
+      safeSet('lightroom_decisions', state.decisions);
+      titleEl.value = '';
+      detailsEl.value = '';
+      updateStats();
+      renderDecisions();
+      showToast('تمت إضافة القرار للتشاور');
+    });
+
+    document.getElementById('decisions-list').addEventListener('change', (e) => {
+      const sel = e.target.closest('.decision-status');
+      if (!sel) return;
+      const d = state.decisions.find(x => x.id === sel.dataset.decisionId);
+      if (d) {
+        d.status = sel.value;
+        safeSet('lightroom_decisions', state.decisions);
+        renderDecisions();
+        showToast('تم تحديث حالة القرار');
+      }
+    });
+
+    document.getElementById('btn-copy-decisions').addEventListener('click', () => {
+      const text = state.decisions.map((d, i) => `${i + 1}. [${d.status}] ${d.title}${d.details ? ' — ' + d.details : ''}`).join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('تم نسخ ملخص القرارات')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('تم نسخ ملخص القرارات'); } catch {}
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      document.getElementById('btn-theme').textContent = isDark ? '☀️' : '🌙';
+    });
+
+    updateStats();
+    renderVideos();
+  </script>
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 py-6 mt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+    <span>لايت روم (Lightroom) — أكاديمية البرمجة المجانية (100 فيديو موثّق)</span>
+    <a href="privacy.html" class="text-amber-600 dark:text-amber-400 hover:underline font-semibold">سياسة الخصوصية / Privacy Policy</a>
+  </footer>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
