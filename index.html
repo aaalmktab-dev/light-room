@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -52,7 +52,7 @@
   <header class="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center text-white font-extrabold text-lg shadow-md">
+        <div id="lr-logo" class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center text-white font-extrabold text-lg shadow-md cursor-pointer select-none">
           LR
         </div>
         <div>
@@ -60,12 +60,12 @@
             <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">لايت روم <span class="text-amber-500 text-sm font-semibold">Lightroom</span></h1>
             <span id="badge-count" class="px-2 py-0.5 text-xs font-bold rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">100 فيديو موثق</span>
           </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400">مكتبة برمجية متكاملة بإدارة مشتركة بينك وبين Gemini</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">أكاديمية البرمجة المجانية — 100 فيديو موثّق في 7 مسارات</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
-        <button id="btn-open-admin" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+        <button id="btn-open-admin" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
           <span>🤝</span>
           <span>إدارة لايت روم والتشاور</span>
         </button>
@@ -80,7 +80,7 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
     <!-- Stats & Progress -->
     <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3">
+      <div id="progress-card" class="md:col-span-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-bold">تقدّمك في مسار لايت روم</h2>
@@ -102,7 +102,7 @@
         </div>
       </div>
 
-      <div class="rounded-2xl border border-indigo-500/30 bg-gradient-to-br from-indigo-500/10 via-white to-amber-500/10 dark:from-indigo-950/50 dark:via-slate-900 dark:to-amber-950/30 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-2">
+      <div id="admin-card" class="hidden rounded-2xl border border-indigo-500/30 bg-gradient-to-br from-indigo-500/10 via-white to-amber-500/10 dark:from-indigo-950/50 dark:via-slate-900 dark:to-amber-950/30 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-2">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">حوكمة مشتركة</span>
           <span id="decisions-count" class="text-xs font-semibold text-slate-500 dark:text-slate-400">2 قرارات</span>
@@ -784,6 +784,31 @@
       const html = document.documentElement;
       const isDark = html.classList.toggle('dark');
       document.getElementById('btn-theme').textContent = isDark ? '☀️' : '🌙';
+    });
+
+    function enableAdminMode() {
+      document.getElementById('btn-open-admin').classList.remove('hidden');
+      document.getElementById('admin-card').classList.remove('hidden');
+      const pc = document.getElementById('progress-card');
+      pc.classList.remove('md:col-span-3');
+      pc.classList.add('md:col-span-2');
+    }
+    if (window.location.hash === '#admin') {
+      enableAdminMode();
+    }
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash === '#admin') enableAdminMode();
+    });
+    let logoTaps = 0, logoTimer = null;
+    document.getElementById('lr-logo').addEventListener('click', () => {
+      logoTaps++;
+      clearTimeout(logoTimer);
+      logoTimer = setTimeout(() => { logoTaps = 0; }, 1500);
+      if (logoTaps >= 5) {
+        logoTaps = 0;
+        enableAdminMode();
+        showToast('تم تفعيل وضع الإدارة المشتركة');
+      }
     });
 
     updateStats();
