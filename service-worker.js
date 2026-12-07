@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lightroom-v4';
+const CACHE_NAME = 'lightroom-v5';
 const ASSETS = ['./', './index.html', './manifest.json', './privacy.html', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
