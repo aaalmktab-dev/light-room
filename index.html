@@ -442,8 +442,10 @@
             <button id="btn-gen-cert" type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-500 hover:bg-amber-600 text-white transition">عرض الشهادة</button>
           </div>
           <div id="cert-preview-wrap" class="hidden space-y-2">
-            <canvas id="cert-canvas" width="1200" height="850" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 shadow-md"></canvas>
-            <button id="btn-download-cert" type="button" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white transition">📥 تحميل الشهادة كصورة على جهازك</button>
+            <canvas id="cert-canvas" width="1200" height="850" class="hidden"></canvas>
+            <img id="cert-img" alt="شهادة لايت روم" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 shadow-md" />
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 text-center">💡 لو بتستخدم التطبيق، اضغط ضغطة مطوّلة على الصورة فوق واختر <strong>حفظ الصورة</strong>، أو اضغط الزر بالأسفل:</p>
+            <button id="btn-download-cert" type="button" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white transition">📥 حفظ أو مشاركة الشهادة</button>
           </div>
         </div>
 
@@ -1284,16 +1286,32 @@
       ctx.font = 'bold 22px sans-serif';
       ctx.fillText('المؤسس والمدير العام', 340, 730);
       ctx.fillText('Gemini — الشريك التقني', 860, 730);
+      document.getElementById('cert-img').src = canvas.toDataURL('image/png');
       document.getElementById('cert-preview-wrap').classList.remove('hidden');
       showToast('تم تجهيز شهادتك بنجاح!');
     });
 
-    document.getElementById('btn-download-cert').addEventListener('click', () => {
+    document.getElementById('btn-download-cert').addEventListener('click', async () => {
       const canvas = document.getElementById('cert-canvas');
-      const link = document.createElement('a');
-      link.download = 'LightRoom-Certificate.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        const file = new File([blob], 'LightRoom-Certificate.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: 'شهادة إتمام لايت روم' });
+            return;
+          } catch (_) {}
+        }
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.download = 'LightRoom-Certificate.png';
+        link.href = url;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        showToast('لو ما بدأش التحميل جوه التطبيق، اضغط مطولاً على صورة الشهادة واختر حفظ');
+      }, 'image/png');
     });
 
     document.getElementById('btn-unlock-level2').addEventListener('click', () => {
