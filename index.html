@@ -102,6 +102,10 @@
       </div>
 
       <div class="flex items-center gap-2">
+        <button id="btn-open-guide" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+          <span>📖</span>
+          <span>دليل الاستخدام</span>
+        </button>
         <button id="btn-open-admin" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
           <span>🤝</span>
           <span>إدارة لايت روم والتشاور</span>
@@ -136,6 +140,12 @@
           <span>🌐 عربي: <strong id="stat-ar" class="text-slate-900 dark:text-slate-100">0</strong></span>
           <span>🌍 English: <strong id="stat-en" class="text-slate-900 dark:text-slate-100">0</strong></span>
           <span>⭐ المفضلة: <strong id="stat-fav" class="text-slate-900 dark:text-slate-100">0</strong></span>
+        </div>
+        <div id="grad-banner" class="hidden pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">🎓 أتممت المستوى الأول بنجاح!</span>
+          <button id="btn-open-grad" type="button" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-sm hover:opacity-95 transition">
+            شهادتي والمستوى الثاني 🚀
+          </button>
         </div>
       </div>
 
@@ -182,6 +192,12 @@
         </div>
       </div>
 
+      <!-- Level Filter (visible when Level 2 unlocked) -->
+      <div id="level-tabs" class="hidden flex flex-wrap gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+        <button type="button" data-level="all" class="level-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition">كل المستويات (200)</button>
+        <button type="button" data-level="1" class="level-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">المستوى 1: الأساسيات (100)</button>
+        <button type="button" data-level="2" class="level-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">🚀 المستوى 2: مشاريع عملية (100)</button>
+      </div>
       <!-- Track Tabs -->
       <div id="track-tabs" class="flex flex-wrap gap-2">
         <button type="button" data-track="all" class="track-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-white transition">الكل (100)</button>
@@ -303,6 +319,101 @@
     </div>
   </div>
 
+
+  <!-- User Guide Modal -->
+  <div id="guide-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="w-full max-w-2xl max-h-[90vh] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold">📖 دليل استخدام لايت روم (Lightroom)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">كل ما تحتاج معرفته لتبدأ رحلتك البرمجية بنجاح</p>
+        </div>
+        <button id="btn-close-guide" type="button" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 text-lg leading-none">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-5 text-sm">
+        <div class="rounded-xl bg-amber-500/10 border border-amber-500/25 p-4 space-y-3">
+          <h4 class="font-extrabold text-amber-600 dark:text-amber-400">🧭 خريطة "أبدأ منين؟" (اختر هدفك الآن)</h4>
+          <p class="text-xs text-slate-600 dark:text-slate-300">لو محتار تبدأ بأي مسار، اضغط على هدفك وهنفلترلك الفيديوهات المناسبة فوراً:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button type="button" data-quick-track="dsa" class="quick-track-btn p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-right transition">
+              <div class="font-bold text-xs mb-1">🧠 مبتدئ من الصفر</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">ابدأ بـ CS50 والمنطق البرمجي</div>
+            </button>
+            <button type="button" data-quick-track="web" class="quick-track-btn p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-right transition">
+              <div class="font-bold text-xs mb-1">🌐 تطوير المواقع</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">ابدأ بـ HTML & CSS ثم JS</div>
+            </button>
+            <button type="button" data-quick-track="mobile" class="quick-track-btn p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-right transition">
+              <div class="font-bold text-xs mb-1">📱 تطبيقات الموبايل</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">ابدأ بـ Flutter & Dart</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-bold">⚡ خطوات التعلم اليومية:</h4>
+          <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed list-disc pr-4">
+            <li><strong>المشاهدة والملاحظات:</strong> اضغط <strong>▶ مشاهدة</strong> لفتح الدرس، وسجّل ملخصك في خانة الملاحظات أسفل الفيديو؛ ملاحظاتك تُحفظ تلقائياً على جهازك.</li>
+            <li><strong>تتبع التقدم:</strong> بعد إتمام أي درس، اضغط <strong>✓</strong> لتحديده كمكتمل، أو <strong>★</strong> لحفظه في المفضلة والرجوع له بسرعة.</li>
+            <li><strong>المستوى الثاني (100 فيديو عملي) + الشهادة:</strong> عند إكمالك <strong>100 / 100</strong> من المستوى الأول، ستظهر لك محادثة تهنئة تمنحك <strong>شهادة إتمام باسمك</strong> وتفتح لك <strong>100 فيديو عملي جديد</strong> مجاناً!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Graduation Chat & Level 2 Unlock + Certificate Modal -->
+  <div id="grad-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="w-full max-w-xl max-h-[92vh] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-gradient-to-l from-indigo-600/15 to-amber-500/15">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-indigo-600 text-white flex items-center justify-center font-extrabold text-sm">G</div>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold">شريكك Gemini في لايت روم</h3>
+            <p class="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">● تهنئة إتمام 100 فيديو</p>
+          </div>
+        </div>
+        <button id="btn-close-grad" type="button" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 text-lg leading-none">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-sm">
+        <!-- Gemini Bubble 1 -->
+        <div class="rounded-2xl rounded-tr-none bg-slate-100 dark:bg-slate-800 p-4 space-y-2">
+          <p class="font-extrabold text-amber-500">🎉 ألف مبروك يا بطل!</p>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+            أتممت مشاهدة <strong>100 / 100 فيديو</strong> في المستوى الأول من أكاديمية لايت روم! هذا إنجاز رائع يدل على التزامك الحقيقي.
+          </p>
+        </div>
+
+        <!-- Certificate Section -->
+        <div class="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 space-y-3">
+          <h4 class="text-xs sm:text-sm font-extrabold">🎓 استخرج شهادة الإتمام باسمك</h4>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="cert-name-input" type="text" placeholder="اكتب اسمك الكامل (عربي أو إنجليزي)..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <button id="btn-gen-cert" type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-500 hover:bg-amber-600 text-white transition">عرض الشهادة</button>
+          </div>
+          <div id="cert-preview-wrap" class="hidden space-y-2">
+            <canvas id="cert-canvas" width="1200" height="850" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 shadow-md"></canvas>
+            <button id="btn-download-cert" type="button" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white transition">📥 تحميل الشهادة كصورة على جهازك</button>
+          </div>
+        </div>
+
+        <!-- Gemini Bubble 2: Level 2 Offer -->
+        <div id="level2-offer-box" class="rounded-2xl rounded-tr-none bg-indigo-500/10 border border-indigo-500/25 p-4 space-y-3">
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+            🚀 <strong>الخطوة التالية:</strong> جهّزنا لك <strong>100 فيديو جديد تماماً (المستوى الثاني)</strong> مركّز على بناء مشاريع برمجية حقيقية وتطبيقات عملية. هل توافق أفتحلك الـ 100 فيديو الجداد دلوقتي؟
+          </p>
+          <button id="btn-unlock-level2" type="button" class="w-full py-3 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-95 text-white shadow-md transition">
+            نعم، افتحلي الـ 100 فيديو الجداد 🚀
+          </button>
+        </div>
+        <div id="level2-unlocked-msg" class="hidden rounded-xl bg-emerald-500/15 border border-emerald-500/30 p-3 text-center text-xs font-bold text-emerald-600 dark:text-emerald-400">
+          ✅ تم فتح المستوى الثاني بنجاح! استمتع بـ 200 فيديو موثّق في التطبيق.
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold shadow-lg transition"></div>
 
@@ -317,7 +428,7 @@
       mobile: { name: 'Flutter & Dart', badge: 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400' }
     };
 
-    const VIDEOS = [
+    const LEVEL1_VIDEOS = [
       // Python (18)
       { id: 'aM9fVRqm7XY', title: 'كورس بايثون كامل بالعربي | من الصفر إلى كتابة الكود بالذكاء الاصطناعي', channel: 'فيزياء ورياضيات ببساطة', dur: 9629, track: 'python', lang: 'ar' },
       { id: 'Drjvm8p013o', title: 'تعلم لغة بايثون من الصفر الى الاحتراف | كورس كامل', channel: 'Python Arabic Community', dur: 2725, track: 'python', lang: 'ar' },
@@ -337,7 +448,6 @@
       { id: 'kdjzzjum5pQ', title: 'تعلم لغة البايثون من الصفر حتى مراحل متقدمة', channel: 'freeCodeCamp Arabic', dur: 32955, track: 'python', lang: 'ar' },
       { id: 'o3paqBstP9Y', title: 'كورس بايثون كامل للمبتدئين | تعلم Python من الصفر | 12 ساعة مجانية', channel: 'Mohamed Elkashef', dur: 43489, track: 'python', lang: 'ar' },
       { id: 'rfscVS0vtbw', title: 'Learn Python - Full Course for Beginners [Tutorial]', channel: 'freeCodeCamp.org', dur: 16012, track: 'python', lang: 'en' },
-
       // Web HTML & CSS (14)
       { id: 'Pwatx1n1Ws0', title: 'كورس شرح اساسيات بناء صفحات الويب - HTML & CSS in 90 Mins (Arabic)', channel: 'Yehia Tech يحيى تك', dur: 5043, track: 'web', lang: 'ar' },
       { id: 'qpyC2lSJ93g', title: 'شرح مبسط للـ HTML و CSS وكيف تتعلمهم في أقصر وقت ممكن؟', channel: 'دروس أونلاين', dur: 197, track: 'web', lang: 'ar' },
@@ -353,7 +463,6 @@
       { id: 'VzAxCThj_5k', title: 'كيف تصنع أول موقع لك اليوم! | Html & CSS', channel: 'Sop 2', dur: 3758, track: 'web', lang: 'ar' },
       { id: 'hXQh4TF9QPU', title: 'كورس HTML و CSS كامل من الصفر للاحتراف في 10 ساعات', channel: 'سعد السطوف', dur: 38146, track: 'web', lang: 'ar' },
       { id: 'HGTJBPNC-Gw', title: 'HTML & CSS Full Course for free', channel: 'Bro Code', dur: 14563, track: 'web', lang: 'en' },
-
       // JavaScript, React, Node.js, TypeScript (22)
       { id: 'ClkIRKlmplY', title: 'كورس جافاسكريبت JavaScript/Node.js (Arabic) - #1 Variables', channel: 'Yehia Tech يحيى تك', dur: 2034, track: 'js', lang: 'ar' },
       { id: 'NKY0Fx68OlE', title: 'Vanilla JavaScript (DOM) Course in 60 mins (Arabic)', channel: 'Yehia Tech يحيى تك', dur: 4362, track: 'js', lang: 'ar' },
@@ -377,7 +486,6 @@
       { id: 'mo409tfQSSM', title: 'TypeScript Course in 90 mins (Arabic) | كورس تايب سكريبت', channel: 'Yehia Tech يحيى تك', dur: 5860, track: 'js', lang: 'ar' },
       { id: '3AJfX4Cd64c', title: 'تعلم اساسيات رياكت في ساعة | Learn React in 1 hour', channel: 'Codezilla', dur: 4188, track: 'js', lang: 'ar' },
       { id: 'PkZNo7MFNFg', title: 'Learn JavaScript - Full Course for Beginners', channel: 'freeCodeCamp.org', dur: 12403, track: 'js', lang: 'en' },
-
       // Systems: C, C++, Java, C#, OOP (16)
       { id: '_63ZRRYhk00', title: 'كورس سي بلس بلس - البرمجة الكائنية | OOP (#11)', channel: 'Yehia Tech يحيى تك', dur: 3259, track: 'systems', lang: 'ar' },
       { id: 'aJG-KnmfFxM', title: 'كورس البرمجة الكائنية سيكشن الكلاس | object oriented C++', channel: 'اتعلم ببساطة', dur: 7422, track: 'systems', lang: 'ar' },
@@ -395,7 +503,6 @@
       { id: 'eIrMbAQSU34', title: 'Java Full Course for Beginners', channel: 'Programming with Mosh', dur: 9048, track: 'systems', lang: 'en' },
       { id: 'wxznTygnRfQ', title: 'C# Full Course for free', channel: 'Bro Code', dur: 14401, track: 'systems', lang: 'en' },
       { id: 'KJgsSFOSQv0', title: 'C Programming Tutorial for Beginners', channel: 'freeCodeCamp.org', dur: 13573, track: 'systems', lang: 'en' },
-
       // DSA & CS50 (14)
       { id: 'fkKLpPLVY7Y', title: 'Week [5] CS50 - Data structure || هياكل البيانات - الأسبوع الخامس', channel: 'غريب الشيخ || Ghareeb Elshaikh', dur: 6484, track: 'dsa', lang: 'ar' },
       { id: 'rJyTfqdCvlk', title: 'تعلم الخوارزميات و هياكل البيانات في 300 دقيقة | DSA Course Arabic', channel: 'litprog', dur: 18374, track: 'dsa', lang: 'ar' },
@@ -411,7 +518,6 @@
       { id: 'LfaMVlDaQ24', title: 'Harvard CS50 (2023) – Full Computer Science University Course', channel: 'freeCodeCamp.org', dur: 93083, track: 'dsa', lang: 'en' },
       { id: 'BBpAmxU_NQo', title: 'Data Structures and Algorithms for Beginners', channel: 'Programming with Mosh', dur: 4723, track: 'dsa', lang: 'en' },
       { id: 'tWVWeAqZ0WU', title: 'Graph Algorithms for Technical Interviews - Full Course', channel: 'freeCodeCamp.org', dur: 7939, track: 'dsa', lang: 'en' },
-
       // Tools, Git, SQL, Docker, DevOps, AI Coding (10)
       { id: '8JJ101D3knE', title: 'Git Tutorial for Beginners: Learn Git in 1 Hour', channel: 'Programming with Mosh', dur: 4153, track: 'tools', lang: 'en' },
       { id: '5OdVJbNCSso', title: 'SQL Full Course for free', channel: 'Bro Code', dur: 10800, track: 'tools', lang: 'en' },
@@ -423,7 +529,6 @@
       { id: 'jgpVdJB2sKQ', title: 'Redis Crash Course', channel: 'Web Dev Simplified', dur: 1651, track: 'tools', lang: 'en' },
       { id: 'wlpBCazAY9Q', title: 'AI-Assisted Coding Tutorial – GitHub Copilot, Claude Code, Gemini CLI', channel: 'freeCodeCamp.org', dur: 5126, track: 'tools', lang: 'en' },
       { id: 'n2Fluyr3lbc', title: 'PostgreSQL in 100 Seconds', channel: 'Fireship', dur: 157, track: 'tools', lang: 'en' },
-
       // Mobile: Flutter & Dart (6)
       { id: 'om_3LFEwTRU', title: 'كورس برمجة الهواتف الذكيه بإستخدام فلاتر Flutter course', channel: 'ahmed mohamady', dur: 790, track: 'mobile', lang: 'ar' },
       { id: 'V9vL9whDEQc', title: 'برمجة تطبيق موبايل متجر الكترونيات كامل مع فلاتر خطوة بخطوة', channel: 'Ammar Alkhatib', dur: 3001, track: 'mobile', lang: 'ar' },
@@ -432,6 +537,111 @@
       { id: 'e2a7eZT0Rl8', title: '33 إستخدام الأدوات التفاعلية في فلاتر Stateful Widget In Flutter', channel: 'ahmed mohamady', dur: 999, track: 'mobile', lang: 'ar' },
       { id: 'AD3zPFneu2g', title: '71 التعامل مع نمط البلوك في فلاتر Using BLOC Pattern in Flutter', channel: 'ahmed mohamady', dur: 1455, track: 'mobile', lang: 'ar' }
     ];
+    const LEVEL2_VIDEOS = [
+      { id: '5SG375hkMEs', title: 'مشاريع بايثون للمبتدئين | احترف التفكير البرمجي', channel: 'اتعلم ببساطة', dur: 6714, track: 'python', lang: 'ar', level: 2 },
+      { id: 'K0Sb-4H0Fzg', title: 'مشروع بايثون | تتبع موقع رقم الهاتف باستخدام بايثون', channel: 'Korsat X Parmaga', dur: 729, track: 'python', lang: 'ar', level: 2 },
+      { id: 'Aq1fWYFS8Go', title: 'بايثون برمجة مشروع سوبر ماركت مع الفواتير وحفظها (Tkinter)', channel: 'راكوان للبرمجة - CodeRK', dur: 1077, track: 'python', lang: 'ar', level: 2 },
+      { id: 'PMY3moSMat8', title: 'مشروع بايثون آلة حاسبة بواجهة رسومية GUI Tkinter', channel: 'مشاريع بايثون Python Projects', dur: 805, track: 'python', lang: 'ar', level: 2 },
+      { id: 'GCYYkOSKj80', title: 'مشروع بايثون OOP | بناء لعبة Tic Tac Toe كاملة', channel: 'Codezilla', dur: 7470, track: 'python', lang: 'ar', level: 2 },
+      { id: 'xNm6y8SYcs4', title: 'بناء تطبيق المهام To-Do List بلغة بايثون', channel: 'Codezilla', dur: 8279, track: 'python', lang: 'ar', level: 2 },
+      { id: 'CWHdD3bfD_E', title: 'تعلم بايثون ببناء تطبيق كامل من الصفر', channel: 'راكوان للبرمجة - CodeRK', dur: 6800, track: 'python', lang: 'ar', level: 2 },
+      { id: '_iJtrXCdECQ', title: 'بايثون تصميم موقع كامل من الصفر Python Web Apps', channel: 'راكوان للبرمجة - CodeRK', dur: 1664, track: 'python', lang: 'ar', level: 2 },
+      { id: 'miDbAUGqB4c', title: 'مشاريع بايثون للمستوى المتوسط | لعبة Ping Pong بـ Pygame', channel: 'Korsat X Parmaga', dur: 763, track: 'python', lang: 'ar', level: 2 },
+      { id: 'q0ert5YP968', title: 'استخراج البيانات من المواقع ببايثون Web Scraping BeautifulSoup', channel: 'Codezilla', dur: 4548, track: 'python', lang: 'ar', level: 2 },
+      { id: 'q1rjwaraTkY', title: 'بناء تطبيق بايثون مع الذكاء الاصطناعي ChatGPT API', channel: 'راكوان للبرمجة - CodeRK', dur: 1274, track: 'python', lang: 'ar', level: 2 },
+      { id: 'aNkrU6N3TRk', title: 'مشاريع برمجية للتطبيق العملي بلغة بايثون', channel: 'غريب الشيخ', dur: 693, track: 'python', lang: 'ar', level: 2 },
+      { id: 'i3GYu65hRsA', title: 'مشروع بايثون: برنامج محل بيع صغير Mini Store', channel: 'Ahmed Essam Azab', dur: 558, track: 'python', lang: 'ar', level: 2 },
+      { id: 'NvN12dr6LWY', title: 'مشروع بايثون كامل | لعبة Ping Pong بـ Python Turtle', channel: 'Korsat X Parmaga', dur: 1878, track: 'python', lang: 'ar', level: 2 },
+      { id: 'dzlMVNWpDrI', title: 'مشروع بايثون برسومات ممتعة بمكتبة Turtle', channel: 'Adhm Hamdy', dur: 431, track: 'python', lang: 'ar', level: 2 },
+      { id: 'vBRMRV6YYQ8', title: 'مشروع تحليل بيانات كامل باستخدام Python (Pandas & Matplotlib)', channel: 'افهمها ببساطه', dur: 8816, track: 'python', lang: 'ar', level: 2 },
+      { id: 'yIgMXO7GQB8', title: 'عمل لعبة الثعبان كاملة باستخدام بايثون Snake Game', channel: 'Korsat X Parmaga', dur: 1064, track: 'python', lang: 'ar', level: 2 },
+      { id: 'CUFjAS1qvbU', title: 'بايثون برمجة تطبيق ويب لإدارة سجلات الطلاب PyWebIO', channel: 'راكوان للبرمجة - CodeRK', dur: 2099, track: 'python', lang: 'ar', level: 2 },
+      { id: 'wCk_-DlgU6E', title: 'بناء موقع شخصي احترافي متجاوب Portfolio Website', channel: 'Reda Tech رضا تك', dur: 6960, track: 'web', lang: 'ar', level: 2 },
+      { id: 'cARGOrtiWt4', title: 'بناء موقع بورتفوليو كامل واستضافته أونلاين', channel: 'Codezilla', dur: 7055, track: 'web', lang: 'ar', level: 2 },
+      { id: '_-eh8cwGGwg', title: 'تطبيق عملي: تصميم موقع كامل HTML & CSS في فيديو واحد', channel: 'Elzero Web School', dur: 6884, track: 'web', lang: 'ar', level: 2 },
+      { id: '8uf6lp-TkL8', title: 'تصميم موقع إبداعي بـ HTML و CSS فقط', channel: 'Abdelrahman Gamal', dur: 1226, track: 'web', lang: 'ar', level: 2 },
+      { id: 'SCfthiUTS5M', title: 'بناء موقع احترافي كامل لمتجر فواكه HTML & CSS', channel: 'أبو الشلب - برمجة', dur: 3099, track: 'web', lang: 'ar', level: 2 },
+      { id: 'l7WzND2sD-A', title: 'مشروع متجر إلكتروني كامل HTML & CSS ونشره مجاناً', channel: 'Dev Ali', dur: 12788, track: 'web', lang: 'ar', level: 2 },
+      { id: 'U0hwL9dCJ4E', title: 'بناء متجر إلكتروني كامل بـ HTML, CSS, JavaScript', channel: 'Fakhredine Codes', dur: 10033, track: 'web', lang: 'ar', level: 2 },
+      { id: '9Px2cwdQ8PM', title: 'تصميم موقع كامل متجاوب باستخدام Tailwind CSS', channel: 'Nour Homsi', dur: 4154, track: 'web', lang: 'ar', level: 2 },
+      { id: 'pxj6V8wPtrM', title: 'بناء موقع شخصي كامل Portfolio خطوة بخطوة', channel: 'Mohamed Elkashef', dur: 8960, track: 'web', lang: 'ar', level: 2 },
+      { id: 'FaGSt4dHge0', title: 'مشروع كامل: تحويل تصميم Figma لموقع Responsive احترافي', channel: 'Ahmed Elrefa3y', dur: 8054, track: 'web', lang: 'ar', level: 2 },
+      { id: '1pJfikSHvdU', title: 'بناء موقع شخصي متجاوب وعصري HTML & CSS في فيديو واحد', channel: 'راكوان للبرمجة - CodeRK', dur: 9590, track: 'web', lang: 'ar', level: 2 },
+      { id: 'WBDiE1o8hEM', title: 'إنشاء موقع إلكتروني كامل HTML CSS JS ونشره على Netlify', channel: 'Anas Yaseen', dur: 4729, track: 'web', lang: 'ar', level: 2 },
+      { id: 'TWWgq1xV4LE', title: '10 مشاريع جافا سكريبت عملية متكاملة', channel: 'Programming Advices', dur: 2696, track: 'js', lang: 'ar', level: 2 },
+      { id: 'nJZAvdUhUMs', title: 'مشروع إدارة منتجات كامل بالجافاسكريبت (CRUDS + LocalStorage)', channel: 'Abdelrahman Gamal', dur: 7803, track: 'js', lang: 'ar', level: 2 },
+      { id: 'W_y2Bwx94Qo', title: 'مشاريع جافا سكريبت عملية شاملة في فيديو واحد', channel: 'Courses 4 Arab', dur: 43234, track: 'js', lang: 'ar', level: 2 },
+      { id: 'KzUmoedBmZ4', title: 'برمجة لعبة X O بالجافاسكريبت خطوة بخطوة', channel: 'Abdelrahman Gamal', dur: 1341, track: 'js', lang: 'ar', level: 2 },
+      { id: 'T5QyLcmcMJ4', title: 'تطبيق عملي: بناء تطبيق اختبارات Quiz App بـ JavaScript', channel: 'Elzero Web School', dur: 6346, track: 'js', lang: 'ar', level: 2 },
+      { id: 'ylsFXMHpFUQ', title: 'بناء تطبيق المهام To-Do App مع الحفظ في LocalStorage', channel: 'Elzero Web School', dur: 2435, track: 'js', lang: 'ar', level: 2 },
+      { id: '7SDY0XHsdgw', title: 'إنشاء برنامج توليد صور بالذكاء الاصطناعي بالـ JavaScript', channel: 'Abdelrahman Gamal', dur: 1814, track: 'js', lang: 'ar', level: 2 },
+      { id: '-RKwo0BSYL0', title: 'بناء موقع ChatGPT بـ HTML CSS JS واستخدام GPT API', channel: 'أكاديمية ترميز', dur: 3409, track: 'js', lang: 'ar', level: 2 },
+      { id: '6SeVozLshT8', title: 'مشاريع جافاسكريبت: لعبة تخطي الحواجز المتحركة', channel: 'Korsat X Parmaga', dur: 1144, track: 'js', lang: 'ar', level: 2 },
+      { id: 'mpqLFU25VCI', title: 'مشروع To Do List كامل بالـ JavaScript خطوة بخطوة', channel: 'Digitally Yours', dur: 4265, track: 'js', lang: 'ar', level: 2 },
+      { id: 'Mu8oyUe5i6A', title: 'تعلم جافاسكريبت في مشروع واحد مع خرائط جوجل والـ API', channel: 'Nour Homsi', dur: 5670, track: 'js', lang: 'ar', level: 2 },
+      { id: 'vJmbdToPixw', title: 'مشروع عملي على البرمجة كائنية التوجه OOP بـ JavaScript', channel: 'KMR Script', dur: 2495, track: 'js', lang: 'ar', level: 2 },
+      { id: 'pvElQnzVmD8', title: 'بناء موقع مواقيت الصلاة باستخدام React JS و API', channel: 'Reda Tech رضا تك', dur: 2372, track: 'js', lang: 'ar', level: 2 },
+      { id: 'gWhHrrC1o1k', title: 'مشروع React كامل: لوحة تحكم Admin Dashboard ونشرها', channel: 'Dev Ali', dur: 22070, track: 'js', lang: 'ar', level: 2 },
+      { id: 'p3F0IqMQQpg', title: 'مشروع متجر إلكتروني React + Backend كامل', channel: 'Dev Ali', dur: 29725, track: 'js', lang: 'ar', level: 2 },
+      { id: '1i1HoUhfio0', title: 'بناء تطبيق أطعمة Full-Stack بـ MERN Stack (React & Node)', channel: 'Code Aether By Walaa', dur: 8085, track: 'js', lang: 'ar', level: 2 },
+      { id: 'lMzj0dO4VIo', title: 'مشروع حجز مواعيد طبية MERN Stack كامل', channel: 'Code Aether By Walaa', dur: 11931, track: 'js', lang: 'ar', level: 2 },
+      { id: 'eX5B-1p2G-E', title: 'بناء نظام مصادقة وتسجيل دخول Node.js & Express & MongoDB', channel: 'Simple Arab Code', dur: 10017, track: 'js', lang: 'ar', level: 2 },
+      { id: 'foVfxrZJhVg', title: 'مشروع متجر إلكتروني Full-Stack (MERN) من الصفر حتى النشر', channel: 'سعد السطوف', dur: 36288, track: 'js', lang: 'ar', level: 2 },
+      { id: 'tLDDYY49exI', title: 'تطبيق مشروع Full-Stack كامل بـ Next.js 15 من الصفر', channel: 'NoorBoi', dur: 20656, track: 'js', lang: 'ar', level: 2 },
+      { id: 'iSl6KDRnheg', title: 'برمجة تطبيق متجر أثاث كامل بفلاتر Flutter & Figma', channel: 'Khaled Kamal', dur: 9733, track: 'mobile', lang: 'ar', level: 2 },
+      { id: '37NG2GOGxRc', title: 'برمجة واجهات تطبيق كامل بفلاتر Flutter UI Design', channel: 'Khaled Kamal', dur: 3239, track: 'mobile', lang: 'ar', level: 2 },
+      { id: '3lCfiYc4zqM', title: 'مشروع فلاتر كامل: بناء تطبيق متجر إلكتروني E-commerce App', channel: 'Courses 4 Arab', dur: 17865, track: 'mobile', lang: 'ar', level: 2 },
+      { id: 'pk1WMkA6TFk', title: 'بناء تطبيق متجر قهوة احترافي باستخدام Flutter في ساعة', channel: 'Hamza Codevus', dur: 4920, track: 'mobile', lang: 'ar', level: 2 },
+      { id: '5H-y4JjDOxk', title: 'مشروع فلاتر خطوة بخطوة: شاشات الترحيب والدخول', channel: 'Courses 4 Arab', dur: 5424, track: 'mobile', lang: 'ar', level: 2 },
+      { id: '_AEQLjUb2Ro', title: 'تطبيق تسجيل دخول ومصادقة كامل بفلاتر Flutter', channel: 'Khaled Kamal', dur: 2953, track: 'mobile', lang: 'ar', level: 2 },
+      { id: 'w771O4agyYc', title: 'بناء تطبيق إدارة المصاريف بـ Flutter و Riverpod من الصفر', channel: 'Osama Essam', dur: 2802, track: 'mobile', lang: 'ar', level: 2 },
+      { id: 'EqSpCgxndRQ', title: 'برمجة تطبيق موبايل خطوة بخطوة من الصفر باستخدام Flutter', channel: 'BraaSite براسايت', dur: 5561, track: 'mobile', lang: 'ar', level: 2 },
+      { id: '-2_ApKTOTXc', title: 'إنشاء تطبيق موبايل Flutter وربطه بقواعد البيانات و API', channel: 'Salar Dev', dur: 3704, track: 'mobile', lang: 'ar', level: 2 },
+      { id: 'tqNbFkHYnAw', title: 'مشروع فلاتر كامل من الصفر: بناء تطبيق المهام To-Do App', channel: 'Dev Ali', dur: 17898, track: 'mobile', lang: 'ar', level: 2 },
+      { id: '6oxkpuGcmB0', title: 'بناء تطبيق تواصل اجتماعي باستخدام Flutter و Firebase', channel: 'Muath Alkhalaf', dur: 2919, track: 'mobile', lang: 'ar', level: 2 },
+      { id: 'k5Bu6DTbvzE', title: 'عمل تطبيق للرسم باستخدام فلاتر CustomPaint', channel: 'Mohamed Abdo', dur: 1631, track: 'mobile', lang: 'ar', level: 2 },
+      { id: 'u_jZieqo8Ww', title: 'مشروع تطبيق أخبار بفلاتر News App Flutter + API', channel: 'Flutterian', dur: 2263, track: 'mobile', lang: 'ar', level: 2 },
+      { id: '4nVoLX2taFg', title: 'React Native Full Course: Build & Publish a Mobile App', channel: 'JavaScript Mastery', dur: 13395, track: 'mobile', lang: 'en', level: 2 },
+      { id: 'PFwH_LH6Zlo', title: 'مشروع C# OOP: نظام إدارة مكتبة Library Management System', channel: 'Piece of Cake Dev', dur: 5973, track: 'systems', lang: 'ar', level: 2 },
+      { id: 'Yf26wuGKOE4', title: 'مشروع ماكينة القهوة بلغة Java والبرمجة الكائنية OOP', channel: 'Mohammed Saudi', dur: 872, track: 'systems', lang: 'ar', level: 2 },
+      { id: 'jjnjOxiPrws', title: 'مشروع OOP عملي في C# — بناء Class Library (الجزء 1)', channel: 'Al-Gassim Sharaf Addin', dur: 1687, track: 'systems', lang: 'ar', level: 2 },
+      { id: 'iurjkBDpV3o', title: 'مشروع Cashier System باستخدام C++ لحساب الفواتير', channel: 'kerolesmichael', dur: 914, track: 'systems', lang: 'ar', level: 2 },
+      { id: 'iwKtHZ14pww', title: 'مشروع صرافة بنك ATM كامل بلغة C++', channel: 'اتعلم ببساطة', dur: 3128, track: 'systems', lang: 'ar', level: 2 },
+      { id: 'H4WaHtR3A1s', title: 'مشروع نظام مكتبة إلكترونية بلغة C++ (OOP Project)', channel: 'Abdalla Fadl', dur: 1422, track: 'systems', lang: 'ar', level: 2 },
+      { id: 'rna8eeQjgMU', title: 'مشاريع برمجية OOP: بناء مشروع سوبر ماركت متكامل', channel: 'Mohamed Maher', dur: 3291, track: 'systems', lang: 'ar', level: 2 },
+      { id: 'oTdacoP2SW8', title: 'إنشاء مشروع برمجي متكامل بـ C# و SQL Server من الفكرة للإطلاق', channel: 'تكنو U', dur: 7498, track: 'systems', lang: 'ar', level: 2 },
+      { id: 'fBiuuhoD7p4', title: 'تدريب C++ OOP: مشروع نظام بنكي Bank Module', channel: 'BlazeSkills', dur: 6272, track: 'systems', lang: 'en', level: 2 },
+      { id: 'YrtFtdTTfv0', title: 'Learn C# Programming – Full Course with Mini-Projects', channel: 'freeCodeCamp.org', dur: 29831, track: 'systems', lang: 'en', level: 2 },
+      { id: 'Cw0J6jYJtzw', title: 'Spring Boot REST API with PostgreSQL & Docker Project', channel: 'Amigoscode', dur: 4280, track: 'systems', lang: 'en', level: 2 },
+      { id: 'eG-znzbDD68', title: 'حل مسألة Valid Parentheses خطوة بخطوة (LeetCode #15)', channel: 'MaTb3a', dur: 1298, track: 'dsa', lang: 'ar', level: 2 },
+      { id: 'zrPagFLZzPk', title: 'حل مسألة Linked List على LeetCode #83 بالجافا', channel: 'AEprog', dur: 590, track: 'dsa', lang: 'ar', level: 2 },
+      { id: 'yuvIgjoNC6A', title: 'حل مسألة Min Stack على LeetCode مع الشرح المبسط', channel: 'The Code Hub', dur: 1434, track: 'dsa', lang: 'ar', level: 2 },
+      { id: 'rvxt42na8Ss', title: 'شرح وحل مثال عملي لخوارزمية Dijkstra لإيجاد أقصر مسار', channel: 'Ahmed Hashim', dur: 756, track: 'dsa', lang: 'ar', level: 2 },
+      { id: 'fJiPtIb01Hw', title: 'شرح اجتياز الأشجار Binary Tree Traversal (BFS & DFS)', channel: 'محمود سامي Hard-Code', dur: 866, track: 'dsa', lang: 'ar', level: 2 },
+      { id: 'Ufbf3D4tNDM', title: 'كورس الخوارزميات وهياكل البيانات بالكامل (Algorithms & DS)', channel: 'AYMEN DEV', dur: 26579, track: 'dsa', lang: 'ar', level: 2 },
+      { id: 'AMrXoI1UkrQ', title: 'كورس Linked List في 120 دقيقة شرح وتطبيق عملي', channel: 'اتعلم ببساطة', dur: 7841, track: 'dsa', lang: 'ar', level: 2 },
+      { id: 'gCjeio-HpjU', title: 'شرح Queue و Circular Queue بالتفصيل مع أمثلة عملية', channel: '1Bit | Mohamed Ibrahem', dur: 1023, track: 'dsa', lang: 'ar', level: 2 },
+      { id: '7gvn1U4714g', title: 'الخوارزميات وتطبيقاتها في البرمجة والذكاء الاصطناعي', channel: 'Python Arabic Community', dur: 4941, track: 'dsa', lang: 'ar', level: 2 },
+      { id: '5bFyoew77DA', title: 'بناء تطبيق Full-Stack بالذكاء الاصطناعي وربطه بقاعدة SQLite', channel: 'Korsat X Parmaga', dur: 525, track: 'tools', lang: 'ar', level: 2 },
+      { id: 'ptzDY-MUYt8', title: 'تعلم Supabase: إنشاء قاعدة بيانات PostgreSQL وربطها بـ JS', channel: 'codeZenBug', dur: 1940, track: 'tools', lang: 'ar', level: 2 },
+      { id: 'dkIa9pSJKso', title: 'كورس ومشروع Python FastAPI لبناء REST API احترافي', channel: 'UltrasDzCoder', dur: 9016, track: 'tools', lang: 'ar', level: 2 },
+      { id: 'yvyKtJVVIdk', title: 'شرح FastAPI خطوة بخطوة لبناء APIs ببايثون', channel: 'Code With D', dur: 914, track: 'tools', lang: 'ar', level: 2 },
+      { id: 'TYB-Lz8YGFk', title: 'Build a CRUD REST API with Node.js, PostgreSQL & Docker', channel: 'Dipesh Malvia', dur: 3171, track: 'tools', lang: 'en', level: 2 },
+      { id: 'SR5NYCdzKkc', title: 'Learn FastAPI With This Complete Production Project', channel: 'Tech With Tim', dur: 7544, track: 'tools', lang: 'en', level: 2 },
+      { id: 'EzUDAQGNUk8', title: 'Docker Full Course: 100 Real-World Concepts', channel: 'SoftsWeb', dur: 4261, track: 'tools', lang: 'en', level: 2 },
+      { id: 'VThv6xOzBa8', title: 'تطبيق عملي: بناء نظام ERP كامل باستخدام الذكاء الاصطناعي', channel: 'Syntax', dur: 2149, track: 'tools', lang: 'ar', level: 2 },
+      { id: 'RDJBfYPvGso', title: 'شرح بروتوكول MCP وتطبيقه عملياً مع أدوات الذكاء الاصطناعي', channel: 'Heba Ahmed - هبة احمد', dur: 1001, track: 'tools', lang: 'ar', level: 2 },
+      { id: 'hVrSGKGU24g', title: 'Supabase Complete Tutorial: Database, Auth & Storage Project', channel: 'Mikey Vibe Coding', dur: 1938, track: 'tools', lang: 'en', level: 2 },
+      { id: 'tPofOvHZOPI', title: 'طريقة إنشاء موقع إلكتروني كامل باستخدام HTML CSS JS', channel: 'Al-Awadi', dur: 4253, track: 'web', lang: 'ar', level: 2 },
+      { id: 'iw5jd630J3s', title: 'إنشاء موقع وكالة رحلات متكامل بـ HTML CSS JavaScript', channel: 'Eslam Soliman', dur: 4903, track: 'web', lang: 'ar', level: 2 },
+      { id: 'hvDHGLnjLKU', title: 'إنشاء موقع إلكتروني كامل متجاوب HTML CSS JS', channel: 'Anas Yaseen', dur: 4253, track: 'web', lang: 'ar', level: 2 },
+      { id: 'uRMHEtOB-WA', title: 'إنشاء مشروع HTML كامل من الصفر: متجر منتجات احترافي', channel: 'Ziad Emad', dur: 1222, track: 'web', lang: 'ar', level: 2 },
+      { id: 'OBe8EywkFSU', title: 'مشروع نظام مكتبة أونلاين بلغة C++ (الجزء 8 - OOP)', channel: 'Abdalla Fadl', dur: 1431, track: 'systems', lang: 'ar', level: 2 },
+      { id: '7ZCz4kW7ilI', title: 'حل مسألة Min Stack على LeetCode بالجافاسكريبت', channel: 'Shadow Coding', dur: 858, track: 'dsa', lang: 'ar', level: 2 }
+    ];
+    let level2Unlocked = localStorage.getItem('lightroom_level2_unlocked') === 'true';
+    let VIDEOS = level2Unlocked ? [...LEVEL1_VIDEOS.map(v => ({...v, level: 1})), ...LEVEL2_VIDEOS] : LEVEL1_VIDEOS.map(v => ({...v, level: 1}));
+
 
     const DEFAULT_DECISIONS = [
       {
@@ -469,6 +679,7 @@
 
     const state = {
       track: 'all',
+      level: 'all',
       lang: 'all',
       status: 'all',
       sort: 'default',
@@ -514,11 +725,27 @@
       document.getElementById('stat-en').textContent = enCount;
       document.getElementById('stat-fav').textContent = state.favorites.size;
       document.getElementById('decisions-count').textContent = `${state.decisions.length} قرارات`;
+      document.getElementById('badge-count').textContent = `${VIDEOS.length} فيديو موثق`;
+      const l1Ids = new Set(LEVEL1_VIDEOS.map(v => v.id));
+      let l1Done = 0;
+      state.completed.forEach(id => { if (l1Ids.has(id)) l1Done++; });
+      const gradBanner = document.getElementById('grad-banner');
+      if (l1Done >= LEVEL1_VIDEOS.length) {
+        gradBanner.classList.remove('hidden');
+      } else {
+        gradBanner.classList.add('hidden');
+      }
+      document.getElementById('level-tabs').classList.toggle('hidden', !level2Unlocked);
+      if (level2Unlocked) {
+        document.getElementById('level2-offer-box').classList.add('hidden');
+        document.getElementById('level2-unlocked-msg').classList.remove('hidden');
+      }
     }
 
     function getFilteredVideos() {
       const q = state.search.trim().toLowerCase();
       let list = VIDEOS.filter(v => {
+        if (state.level !== 'all' && String(v.level || 1) !== state.level) return false;
         if (state.track !== 'all' && v.track !== state.track) return false;
         if (state.lang !== 'all' && v.lang !== state.lang) return false;
         if (state.status === 'completed' && !state.completed.has(v.id)) return false;
@@ -656,12 +883,21 @@
     }
 
     function toggleCompleted(id) {
-      if (state.completed.has(id)) state.completed.delete(id);
+      const wasDone = state.completed.has(id);
+      if (wasDone) state.completed.delete(id);
       else state.completed.add(id);
       safeSet('lightroom_completed', [...state.completed]);
       updateStats();
       renderVideos();
       syncModalButtons();
+      if (!wasDone && !level2Unlocked) {
+        const l1Ids = new Set(LEVEL1_VIDEOS.map(v => v.id));
+        let l1Done = 0;
+        state.completed.forEach(cid => { if (l1Ids.has(cid)) l1Done++; });
+        if (l1Done >= LEVEL1_VIDEOS.length) {
+          openGradModal();
+        }
+      }
     }
 
     function toggleFavorite(id) {
@@ -894,6 +1130,137 @@
         logoTaps = 0;
         openPinModal();
       }
+    });
+
+    // Guide Modal & Quick-Start Tracks
+    const guideModal = document.getElementById('guide-modal');
+    function openGuideModal() { guideModal.classList.remove('hidden'); }
+    function closeGuideModal() { guideModal.classList.add('hidden'); }
+    document.getElementById('btn-open-guide').addEventListener('click', openGuideModal);
+    document.getElementById('btn-close-guide').addEventListener('click', closeGuideModal);
+    guideModal.addEventListener('click', (e) => { if (e.target.id === 'guide-modal') closeGuideModal(); });
+    document.querySelectorAll('.quick-track-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.quickTrack;
+        state.track = t;
+        document.querySelectorAll('.track-btn').forEach(b => {
+          const active = b.dataset.track === t;
+          b.className = active
+            ? 'track-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-white transition'
+            : 'track-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+        });
+        closeGuideModal();
+        renderVideos();
+        showToast('تم تحديد المسار المقترح لك!');
+      });
+    });
+
+    // Level Tabs
+    document.getElementById('level-tabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.level-btn');
+      if (!btn) return;
+      state.level = btn.dataset.level;
+      document.querySelectorAll('.level-btn').forEach(b => {
+        const active = b.dataset.level === state.level;
+        b.className = active
+          ? 'level-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition'
+          : 'level-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+      });
+      renderVideos();
+    });
+
+    // Graduation Chat, Certificate Canvas & Level 2 Unlock
+    const gradModal = document.getElementById('grad-modal');
+    function openGradModal() { gradModal.classList.remove('hidden'); }
+    function closeGradModal() { gradModal.classList.add('hidden'); }
+    document.getElementById('btn-open-grad').addEventListener('click', openGradModal);
+    document.getElementById('btn-close-grad').addEventListener('click', closeGradModal);
+    gradModal.addEventListener('click', (e) => { if (e.target.id === 'grad-modal') closeGradModal(); });
+
+    document.getElementById('btn-gen-cert').addEventListener('click', () => {
+      const name = document.getElementById('cert-name-input').value.trim();
+      if (!name) {
+        showToast('من فضلك اكتب اسمك أولاً');
+        return;
+      }
+      const canvas = document.getElementById('cert-canvas');
+      const ctx = canvas.getContext('2d');
+      // Background
+      const grad = ctx.createLinearGradient(0, 0, 1200, 850);
+      grad.addColorStop(0, '#0f172a');
+      grad.addColorStop(1, '#1e1b4b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1200, 850);
+      // Gold Border
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(30, 30, 1140, 790);
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(50, 50, 1100, 750);
+      // LR Badge
+      ctx.fillStyle = '#f97316';
+      ctx.beginPath();
+      ctx.roundRect(550, 85, 100, 100, 22);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 42px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('LR', 600, 150);
+      // Text
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = 'bold 34px sans-serif';
+      ctx.fillText('شهادة إتمام — أكاديمية لايت روم (Lightroom)', 600, 245);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '24px sans-serif';
+      ctx.fillText('تشهد إدارة لايت روم بأن الطالب / الطالبة:', 600, 320);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 54px sans-serif';
+      ctx.fillText(name, 600, 415);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '26px sans-serif';
+      ctx.fillText('قد أتمّ بنجاح مشاهدة 100 فيديو برمجي موثّق في المستوى الأول', 600, 505);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '20px sans-serif';
+      const todayStr = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+      ctx.fillText(`تاريخ الإصدار: ${todayStr}`, 600, 565);
+      // Signatures
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(220, 690); ctx.lineTo(460, 690);
+      ctx.moveTo(740, 690); ctx.lineTo(980, 690);
+      ctx.stroke();
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillText('المؤسس والمدير العام', 340, 730);
+      ctx.fillText('Gemini — الشريك التقني', 860, 730);
+      document.getElementById('cert-preview-wrap').classList.remove('hidden');
+      showToast('تم تجهيز شهادتك بنجاح!');
+    });
+
+    document.getElementById('btn-download-cert').addEventListener('click', () => {
+      const canvas = document.getElementById('cert-canvas');
+      const link = document.createElement('a');
+      link.download = 'LightRoom-Certificate.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+
+    document.getElementById('btn-unlock-level2').addEventListener('click', () => {
+      level2Unlocked = true;
+      localStorage.setItem('lightroom_level2_unlocked', 'true');
+      VIDEOS = [...LEVEL1_VIDEOS.map(v => ({...v, level: 1})), ...LEVEL2_VIDEOS];
+      state.level = '2';
+      document.querySelectorAll('.level-btn').forEach(b => {
+        const active = b.dataset.level === '2';
+        b.className = active
+          ? 'level-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition'
+          : 'level-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+      });
+      updateStats();
+      renderVideos();
+      showToast('🎉 تم فتح 100 فيديو جديد في المستوى الثاني!');
     });
 
     updateStats();
